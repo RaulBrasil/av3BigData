@@ -1,10 +1,18 @@
+import os
 import re
 import unicodedata
-
-import geopandas as gpd
 import pandas as pd
-import mapclassify
 from geobr import read_municipality
+
+with open("tabela10151ext.csv", "r", encoding="utf-8") as f_in, \
+     open("temp1.csv", "w", encoding="utf-8") as f_out:
+    for linha in f_in:
+        f_out.write(linha.replace(",", "."))
+with open("temp1.csv", "r", encoding="utf-8") as f_in, \
+     open("tabela10151.csv", "w", encoding="utf-8") as f_out:
+    for linha in f_in:
+        f_out.write(linha.replace(";", ","))
+os.remove("temp1.csv")
 
 CSV = "tabela10151.csv"          # arquivo já com "," e "."
 VARIAVEL = "Diagnosticadas"      # ou "População Total"
